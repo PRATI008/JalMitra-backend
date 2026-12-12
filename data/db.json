@@ -1,6 +1,26 @@
 {
   "suppliers": [
     {
+      "id": 16,
+      "name": "Ved Prakash",
+      "business": "Ved Water tanker",
+      "tagline": "Ved Water tanker",
+      "location": "Aliganj",
+      "fullAddress": "Aliganj",
+      "phone": "+918808125948",
+      "email": "ved@gmail.com",
+      "water": "Normal",
+      "price": 30,
+      "coldPrice": 35,
+      "normalPrice": 30,
+      "rating": 4.8,
+      "ratingCount": 1,
+      "isVerified": true,
+      "image": "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=500&auto=format&fit=crop&q=60",
+      "status": "Approved",
+      "date": "27 Nov 2026"
+    },
+    {
       "id": 15,
       "name": "Ganga Mineral Water",
       "business": "Ganga RO Water Plant",
@@ -375,6 +395,214 @@
   ],
   "orders": [
     {
+      "orderId": "JM91978090",
+      "supplier": {
+        "id": 2,
+        "name": "Fresh Drop Water Services",
+        "tagline": "Natural Mineral & Alkaline Drinking Water",
+        "location": "Gomti Nagar, Lucknow",
+        "fullAddress": "Viram Khand 3, Near Husadiya Chauraha, Gomti Nagar, Lucknow, UP - 226010",
+        "distance": "2.5 km",
+        "deliveryTime": "25-35 mins",
+        "water": "Both",
+        "price": 25,
+        "coldPrice": 30,
+        "normalPrice": 25,
+        "rating": 4.9,
+        "ratingCount": 382,
+        "isVerified": true,
+        "image": "https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=500&auto=format&fit=crop&q=60",
+        "phone": "+91 98112 34567",
+        "openTime": "06:30 AM - 10:30 PM",
+        "features": [
+          "Multi-Stage RO + UV",
+          "Sterilized Dispenser Cans",
+          "Free Delivery",
+          "Pre-booking Available"
+        ]
+      },
+      "waterType": "Normal",
+      "quantity": 1,
+      "pricePerUnit": 25,
+      "deliveryCharge": 0,
+      "discount": 0,
+      "totalPrice": 25,
+      "userDetails": {
+        "name": "Dwivedi ji",
+        "mobile": "9129937416",
+        "address": "Sector C Jankipuram",
+        "location": "Aliganj",
+        "currentLocation": ""
+      },
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "deliveryType": "now",
+      "bookingDate": null,
+      "bookingTime": null,
+      "status": "Placed",
+      "statusHistory": [
+        {
+          "status": "Placed",
+          "time": "09:42 pm",
+          "note": "Order placed successfully"
+        }
+      ],
+      "deliveryPartner": {
+        "name": "Ramesh Yadav",
+        "phone": "+91 98765 88990",
+        "vehicle": "UP 32 DH 6102 (Cargo Loader)"
+      },
+      "orderDate": "12/12/2026",
+      "orderTime": "09:42 pm"
+    },
+    {
+      "orderId": "JM91918776",
+      "supplier": {
+        "id": 1,
+        "name": "Mishra Water Supply",
+        "price": 35
+      },
+      "waterType": "Cold",
+      "quantity": 2,
+      "pricePerUnit": 35,
+      "deliveryCharge": 0,
+      "discount": 0,
+      "totalPrice": 70,
+      "userDetails": {
+        "name": "Connected Test User",
+        "mobile": "9876500001",
+        "address": "Gomti Nagar"
+      },
+      "paymentMethod": "online",
+      "paymentStatus": "Paid",
+      "deliveryType": "now",
+      "bookingDate": null,
+      "bookingTime": null,
+      "status": "Delivered",
+      "statusHistory": [
+        {
+          "status": "Placed",
+          "time": "09:41 pm",
+          "note": "Order placed successfully"
+        },
+        {
+          "status": "Accepted",
+          "time": "09:41 pm",
+          "note": "Supplier updated order to Accepted"
+        },
+        {
+          "status": "Preparing",
+          "time": "09:41 pm",
+          "note": "Supplier updated order to Preparing"
+        },
+        {
+          "status": "Out for Delivery",
+          "time": "09:41 pm",
+          "note": "Supplier updated order to Out for Delivery"
+        },
+        {
+          "status": "Delivered",
+          "time": "09:41 pm",
+          "note": "Supplier updated order to Delivered"
+        }
+      ],
+      "deliveryPartner": {
+        "name": "Ramesh Yadav",
+        "phone": "+91 98765 88990",
+        "vehicle": "UP 32 DH 6102 (Cargo Loader)"
+      },
+      "orderDate": "12/12/2026",
+      "orderTime": "09:41 pm",
+      "updatedAt": "2026-12-12T16:11:58.893Z"
+    },
+    {
+      "orderId": "JM91553053",
+      "supplier": {
+        "id": 2,
+        "name": "Fresh Drop Water Services",
+        "tagline": "Natural Mineral & Alkaline Drinking Water",
+        "location": "Gomti Nagar, Lucknow",
+        "fullAddress": "Viram Khand 3, Near Husadiya Chauraha, Gomti Nagar, Lucknow, UP - 226010",
+        "distance": "2.5 km",
+        "deliveryTime": "25-35 mins",
+        "water": "Both",
+        "price": 25,
+        "coldPrice": 30,
+        "normalPrice": 25,
+        "rating": 4.9,
+        "ratingCount": 382,
+        "isVerified": true,
+        "image": "https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=500&auto=format&fit=crop&q=60",
+        "phone": "+91 98112 34567",
+        "openTime": "06:30 AM - 10:30 PM",
+        "features": [
+          "Multi-Stage RO + UV",
+          "Sterilized Dispenser Cans",
+          "Free Delivery",
+          "Pre-booking Available"
+        ]
+      },
+      "waterType": "Normal",
+      "quantity": 1,
+      "pricePerUnit": 25,
+      "deliveryCharge": 0,
+      "discount": 0,
+      "totalPrice": 25,
+      "userDetails": {
+        "name": "Dwivedi ji",
+        "mobile": "9129937416",
+        "address": "Sector C Jankipuram",
+        "location": "Aliganj",
+        "currentLocation": "अलीगंज, Lucknow, Uttar Pradesh"
+      },
+      "paymentMethod": "online",
+      "paymentStatus": "Paid",
+      "deliveryType": "now",
+      "bookingDate": null,
+      "bookingTime": null,
+      "status": "Delivered",
+      "statusHistory": [
+        {
+          "status": "Placed",
+          "time": "09:35 pm",
+          "note": "Order placed successfully"
+        },
+        {
+          "status": "Accepted",
+          "time": "09:36 pm",
+          "note": "Supplier updated order to Accepted"
+        },
+        {
+          "status": "Preparing",
+          "time": "09:36 pm",
+          "note": "Supplier updated order to Preparing"
+        },
+        {
+          "status": "Accepted",
+          "time": "09:36 pm",
+          "note": "Supplier updated order to Accepted"
+        },
+        {
+          "status": "Out for Delivery",
+          "time": "09:37 pm",
+          "note": "Supplier updated order to Out for Delivery"
+        },
+        {
+          "status": "Delivered",
+          "time": "09:37 pm",
+          "note": "Supplier updated order to Delivered"
+        }
+      ],
+      "deliveryPartner": {
+        "name": "Ramesh Yadav",
+        "phone": "+91 98765 88990",
+        "vehicle": "UP 32 DH 6102 (Cargo Loader)"
+      },
+      "orderDate": "12/12/2026",
+      "orderTime": "09:35 pm",
+      "updatedAt": "2026-12-12T16:07:24.450Z"
+    },
+    {
       "orderId": "JM84508904",
       "supplier": {
         "id": 1,
@@ -399,7 +627,7 @@
       "deliveryType": "now",
       "bookingDate": null,
       "bookingTime": null,
-      "status": "Delivered",
+      "status": "Out for Delivery",
       "statusHistory": [
         {
           "status": "Placed",
@@ -415,6 +643,21 @@
           "status": "Delivered",
           "time": "06:31 pm",
           "note": "Admin updated order to Delivered"
+        },
+        {
+          "status": "Preparing",
+          "time": "08:22 pm",
+          "note": "Admin updated order to Preparing"
+        },
+        {
+          "status": "Accepted",
+          "time": "09:27 pm",
+          "note": "Supplier updated order to Accepted"
+        },
+        {
+          "status": "Out for Delivery",
+          "time": "09:28 pm",
+          "note": "Supplier updated order to Out for Delivery"
         }
       ],
       "deliveryPartner": {
@@ -424,7 +667,7 @@
       },
       "orderDate": "27/11/2026",
       "orderTime": "06:31 pm",
-      "updatedAt": "2026-11-27T13:01:48.953Z",
+      "updatedAt": "2026-12-12T15:58:00.747Z",
       "note": "Driver assigned"
     },
     {
@@ -500,7 +743,7 @@
       "deliveryType": "now",
       "bookingDate": null,
       "bookingTime": null,
-      "status": "Delivered",
+      "status": "Preparing",
       "statusHistory": [
         {
           "status": "Placed",
@@ -511,6 +754,11 @@
           "status": "Out for Delivery",
           "time": "06:25 pm",
           "note": "Driver assigned"
+        },
+        {
+          "status": "Preparing",
+          "time": "09:26 pm",
+          "note": "Admin updated order to Preparing"
         }
       ],
       "deliveryPartner": {
@@ -1574,6 +1822,118 @@
   ],
   "notifications": [
     {
+      "id": 1797091978091,
+      "title": "Order #JM91978090 Placed!",
+      "message": "Your water order with Fresh Drop Water Services has been received.",
+      "time": "Just now",
+      "isRead": false,
+      "type": "order"
+    },
+    {
+      "id": 1797091918893,
+      "title": "Order #JM91918776 Delivered",
+      "message": "Your water delivery status changed to \"Delivered\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91918776"
+    },
+    {
+      "id": 1797091918851,
+      "title": "Order #JM91918776 Out for Delivery",
+      "message": "Your water delivery status changed to \"Out for Delivery\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91918776"
+    },
+    {
+      "id": 1797091918835,
+      "title": "Order #JM91918776 Preparing",
+      "message": "Your water delivery status changed to \"Preparing\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91918776"
+    },
+    {
+      "id": 1797091918820,
+      "title": "Order #JM91918776 Accepted",
+      "message": "Your water delivery status changed to \"Accepted\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91918776"
+    },
+    {
+      "id": 1797091918776,
+      "title": "Order #JM91918776 Placed!",
+      "message": "Your water order with Mishra Water Supply has been received.",
+      "time": "Just now",
+      "isRead": false,
+      "type": "order"
+    },
+    {
+      "id": 1797091644450,
+      "title": "Order #JM91553053 Delivered",
+      "message": "Your water delivery status changed to \"Delivered\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91553053"
+    },
+    {
+      "id": 1797091629106,
+      "title": "Order #JM91553053 Out for Delivery",
+      "message": "Your water delivery status changed to \"Out for Delivery\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91553053"
+    },
+    {
+      "id": 1797091614832,
+      "title": "Order #JM91553053 Accepted",
+      "message": "Your water delivery status changed to \"Accepted\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91553053"
+    },
+    {
+      "id": 1797091602020,
+      "title": "Order #JM91553053 Preparing",
+      "message": "Your water delivery status changed to \"Preparing\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91553053"
+    },
+    {
+      "id": 1797091574852,
+      "title": "Order #JM91553053 Accepted",
+      "message": "Your water delivery status changed to \"Accepted\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM91553053"
+    },
+    {
+      "id": 1797091553053,
+      "title": "Order #JM91553053 Placed!",
+      "message": "Your water order with Fresh Drop Water Services has been received.",
+      "time": "Just now",
+      "isRead": false,
+      "type": "order"
+    },
+    {
+      "id": 1797091080747,
+      "title": "Order #JM84508904 Out for Delivery",
+      "message": "Your water delivery status changed to \"Out for Delivery\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM84508904"
+    },
+    {
+      "id": 1797091069422,
+      "title": "Order #JM84508904 Accepted",
+      "message": "Your water delivery status changed to \"Accepted\".",
+      "time": "Just now",
+      "isRead": false,
+      "orderId": "JM84508904"
+    },
+    {
       "id": 1795784508953,
       "title": "Order #JM84508904 Out for Delivery",
       "message": "Your water delivery status changed to \"Out for Delivery\".",
@@ -2048,6 +2408,17 @@
   ],
   "users": [
     {
+      "id": 14,
+      "name": "Dwivedi ji",
+      "mobile": "9129937416",
+      "email": "ved@gmail.com",
+      "location": "Aliganj",
+      "address": "Sector C Jankipuram",
+      "joined": "27 Nov 2026",
+      "status": "Active",
+      "ordersCount": 0
+    },
+    {
       "id": 13,
       "name": "Vikram Mehta",
       "mobile": "+91 98123 45678",
@@ -2077,7 +2448,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "27 Nov 2026",
-      "status": "Active",
+      "status": "Blocked",
       "ordersCount": 0
     },
     {
@@ -2132,17 +2503,6 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
-    },
-    {
-      "id": 4,
-      "name": "Vikram Mehta",
-      "mobile": "+91 98123 45678",
-      "email": "vikrammehta@jalmitra.com",
-      "location": "Indira Nagar, Lucknow",
-      "address": "Sector B, Aliganj, Lucknow",
-      "joined": "24 Nov 2026",
       "status": "Active",
       "ordersCount": 0
     },
@@ -2302,18 +2662,6 @@
       "supplierId": 1
     },
     {
-      "id": 2,
-      "productName": "Chilled Mineral Water Jar 20L",
-      "price": 35,
-      "waterType": [
-        "Cold"
-      ],
-      "capacity": "20L",
-      "stock": "85",
-      "image": "/cold.png",
-      "supplierId": 1
-    },
-    {
       "id": 3,
       "productName": "1 Litre Water Bottle (Box of 12)",
       "price": 180,
@@ -2400,15 +2748,60 @@
       "reviews": 0,
       "image": "/profile-info.png",
       "createdAt": "2026-11-27T13:25:15.499Z"
+    },
+    {
+      "id": 5,
+      "businessName": "Myntra",
+      "name": "Pratibha",
+      "phone": "08808125948",
+      "waterType": [
+        "Normal"
+      ],
+      "location": "Amethi (Chatrapati Sahuji Mahraj Nagar)",
+      "address": "punnapur ramdaipur",
+      "email": "tiwari@gmail.com",
+      "password": "12321",
+      "supplyRange": "5 km",
+      "rating": 5,
+      "reviews": 0,
+      "image": "/profile-info.png",
+      "createdAt": "2026-12-12T15:39:07.335Z"
     }
   ],
   "supplierNotifications": [
+    {
+      "id": 1797091978092,
+      "title": "New Order #JM91978090",
+      "message": "Dwivedi ji ordered 1x 20L Normal Water (Rs.25) - COD",
+      "time": "Just now",
+      "isRead": true,
+      "type": "new_order",
+      "orderId": "JM91978090"
+    },
+    {
+      "id": 1797091918777,
+      "title": "New Order #JM91918776",
+      "message": "Connected Test User ordered 2x 20L Cold Water (Rs.70) - Paid Online",
+      "time": "Just now",
+      "isRead": true,
+      "type": "new_order",
+      "orderId": "JM91918776"
+    },
+    {
+      "id": 1797091553054,
+      "title": "New Order #JM91553053",
+      "message": "Dwivedi ji ordered 1x 20L Normal Water (Rs.25) - Paid Online",
+      "time": "Just now",
+      "isRead": true,
+      "type": "new_order",
+      "orderId": "JM91553053"
+    },
     {
       "id": 1795784508905,
       "title": "New Order #JM84508904",
       "message": "Test Customer ordered 2x 20L Cold Water (Rs.70) - COD",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM84508904"
     },
@@ -2417,7 +2810,7 @@
       "title": "New Order #JM84169863 🔔",
       "message": "Test Customer ordered 2x 20L Cold Water (₹70) • COD",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM84169863"
     },
@@ -2426,7 +2819,7 @@
       "title": "New Order #JM84156150 🔔",
       "message": "Test Customer ordered 2x 20L Cold Water (₹70) • COD",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM84156150"
     },
@@ -2435,7 +2828,7 @@
       "title": "New Order #JM79838296 🔔",
       "message": "Shalu ordered 1x 20L Normal Water (₹25) • COD",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM79838296"
     },
@@ -2444,7 +2837,7 @@
       "title": "New Order #JM27792686 🔔",
       "message": "Pratibha Dwivedi ordered 1x 20L Cold Water (₹25) • COD",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM27792686"
     },
@@ -2453,7 +2846,7 @@
       "title": "New Order #JM27198582 🔔",
       "message": "Connected Test User ordered 2x 20L Cold Water (₹70) • Paid Online",
       "time": "Just now",
-      "isRead": false,
+      "isRead": true,
       "type": "new_order",
       "orderId": "JM27198582"
     },
@@ -2462,14 +2855,14 @@
       "title": "New Order Received! 📦",
       "message": "Customer placed an order for 2x 20L Cold Water Jars.",
       "time": "Just now",
-      "isRead": false
+      "isRead": true
     },
     {
       "id": 2,
       "title": "Inventory Alert ⚠️",
       "message": "20L Cans stock is running below 100 units.",
       "time": "1 hour ago",
-      "isRead": false
+      "isRead": true
     },
     {
       "id": 3,
@@ -2578,6 +2971,15 @@
       "features": "Daily 5 Cans chilled delivery for offices",
       "status": "Active",
       "createdAt": "2026-11-27"
+    },
+    {
+      "id": 12,
+      "name": "mothly subscrption",
+      "price": 299,
+      "duration": "6 Months",
+      "features": "Clean drinking water delivery with dedicated dispenser support",
+      "status": "Active",
+      "createdAt": "2026-12-12"
     }
   ],
   "admins": [
