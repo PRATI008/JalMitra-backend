@@ -1,7 +1,7 @@
 const { readDb, writeDb } = require('../data/store');
 
 exports.login = (req, res) => {
-  const { mobile, name, address, location } = req.body;
+  const { mobile, name, address, location, isSignup } = req.body;
 
   if (!mobile || mobile.trim().length < 10) {
     return res.status(400).json({
@@ -15,9 +15,16 @@ exports.login = (req, res) => {
   let user = db.users.find(u => u.mobile === cleanMobile);
 
   if (!user) {
+    if (!isSignup || !name || !name.trim()) {
+      return res.status(404).json({
+        success: false,
+        message: 'Account not found. Please sign up first.'
+      });
+    }
     user = {
+      id: db.users.reduce((max, u) => Math.max(max, Number(u.id) || 0), 0) + 1,
       mobile: cleanMobile,
-      name: name ? name.trim() : `Customer ${cleanMobile.slice(-4)}`,
+      name: name.trim(),
       address: address || '',
       location: location || 'Lucknow',
       savedAddresses: [
@@ -26,11 +33,16 @@ exports.login = (req, res) => {
     };
     db.users.push(user);
     writeDb(db);
-  } else if (name || address || location) {
-    if (name) user.name = name.trim();
-    if (address) user.address = address.trim();
-    if (location) user.location = location.trim();
-    writeDb(db);
+  } else if (isSignup) {
+    return res.status(409).json({
+      success: false,
+      message: 'This number is already registered. Please login.'
+    });
+  } else if (user.status === 'Blocked') {
+    return res.status(403).json({
+      success: false,
+      message: 'Your account is blocked. Please contact support.'
+    });
   }
 
   res.json({

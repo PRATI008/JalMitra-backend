@@ -1,3 +1,5 @@
 dwivedipratibhaamethi_db_user
 l8mqrJ5lomFAyOkl
 mongodb+srv://dwivedipratibhaamethi_db_user:l8mqrJ5lomFAyOkl@jalmitra.my7brbo.mongodb.net/
+
+npm install compression

@@ -3,7 +3,8 @@ const { readDb, writeDb } = require('../data/store');
 exports.getSuppliers = (req, res) => {
   const { q, waterType, sort } = req.query;
   const db = readDb();
-  let suppliers = [...db.suppliers];
+  // Hide suppliers the admin has not approved
+  let suppliers = db.suppliers.filter(s => (s.status || 'Approved') === 'Approved');
 
   if (q) {
     const query = q.toLowerCase().trim();
@@ -40,7 +41,7 @@ exports.getSupplierById = (req, res) => {
   const id = Number(req.params.id);
   const supplier = db.suppliers.find(s => s.id === id);
 
-  if (!supplier) {
+  if (!supplier || (supplier.status || 'Approved') !== 'Approved') {
     return res.status(404).json({
       success: false,
       message: 'Supplier not found'

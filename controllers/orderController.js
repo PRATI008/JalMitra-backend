@@ -106,6 +106,8 @@ exports.createOrder = (req, res) => {
 
   db.notifications.unshift({
     id: Date.now(),
+    userMobile: userDetails.mobile,
+    orderId,
     title: `Order #${orderId} Placed!`,
     message: `Your water order with ${supplier.name} has been received.`,
     time: 'Just now',
@@ -180,6 +182,8 @@ exports.updateOrderStatus = (req, res) => {
 
   db.notifications.unshift({
     id: Date.now(),
+    userMobile: order.userDetails?.mobile,
+    orderId: order.orderId,
     title: `Order #${order.orderId} ${newStatus}`,
     message: `Your order status changed to ${newStatus}.`,
     time: 'Just now',

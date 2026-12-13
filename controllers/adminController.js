@@ -45,6 +45,16 @@ exports.login = (req, res) => {
   });
 };
 
+// Customers created from the app may have no id, admin actions need one
+function ensureUserIds(db) {
+  let max = (db.users || []).reduce((m, u) => Math.max(m, Number(u.id) || 0), 0);
+  let changed = false;
+  (db.users || []).forEach(u => {
+    if (!u.id) { u.id = ++max; changed = true; }
+  });
+  if (changed) writeDb(db);
+}
+
 exports.getMe = (req, res) => {
   const db = readDb();
   const admin = (db.admins && db.admins[0]) || {
@@ -104,6 +114,7 @@ exports.getStats = (req, res) => {
 
 exports.getUsers = (req, res) => {
   const db = readDb();
+  ensureUserIds(db);
   const users = db.users || [];
   res.json({ success: true, count: users.length, data: users });
 };

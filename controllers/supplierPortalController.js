@@ -66,7 +66,7 @@ function getDbWithDefaults() {
 
 exports.register = (req, res) => {
   const db = getDbWithDefaults();
-  const { businessName, name, phone, waterType, location, address, email, password, supplyRange } = req.body;
+  const { businessName, name, phone, waterType, location, address, email, password, supplyRange, lat, lng } = req.body;
 
   if (!businessName || !email || !password) {
     return res.status(400).json({
@@ -86,9 +86,12 @@ exports.register = (req, res) => {
     });
   }
 
-  const newSupplierId = db.registeredSuppliers.length > 0
-    ? Math.max(...db.registeredSuppliers.map(s => s.id)) + 1
-    : 1;
+  // Unique across both lists, so a new partner never overwrites another public supplier
+  const newSupplierId = Math.max(
+    0,
+    ...db.registeredSuppliers.map(s => Number(s.id) || 0),
+    ...db.suppliers.map(s => Number(s.id) || 0)
+  ) + 1;
 
   const newSupplier = {
     id: newSupplierId,
@@ -101,6 +104,8 @@ exports.register = (req, res) => {
     email: email.toLowerCase().trim(),
     password,
     supplyRange: supplyRange || '5 km',
+    lat,
+    lng,
     rating: 5.0,
     reviews: 0,
     image: '/profile-info.png',
@@ -117,6 +122,8 @@ exports.register = (req, res) => {
       tagline: 'Fresh Pure Water Doorstep Delivery',
       location: location || 'Lucknow',
       fullAddress: address || location,
+      lat,
+      lng,
       distance: '1.0 km',
       deliveryTime: '20-30 mins',
       water: Array.isArray(waterType) && waterType.length > 1 ? 'Both' : (waterType[0] || 'Both'),
@@ -165,15 +172,6 @@ exports.login = (req, res) => {
     });
   }
 
-  const demoSupplier = db.registeredSuppliers[0];
-  if (demoSupplier && password === 'password123') {
-    return res.json({
-      success: true,
-      data: { ...demoSupplier, email: cleanEmail },
-      message: 'Demo login successful'
-    });
-  }
-
   res.status(401).json({
     success: false,
     message: 'Invalid email or password'
@@ -218,6 +216,10 @@ exports.updateProfile = (req, res) => {
     if (req.body.businessName) db.suppliers[publicIndex].name = req.body.businessName;
     if (req.body.location) db.suppliers[publicIndex].location = req.body.location;
     if (req.body.address) db.suppliers[publicIndex].fullAddress = req.body.address;
+    if (req.body.lat && req.body.lng) {
+      db.suppliers[publicIndex].lat = req.body.lat;
+      db.suppliers[publicIndex].lng = req.body.lng;
+    }
   }
 
   writeDb(db);
@@ -283,7 +285,8 @@ exports.getOrders = (req, res) => {
     rawStatus: o.status,
     customerName: o.userDetails?.name || 'Customer',
     customerMobile: o.userDetails?.mobile || '+91 98765 43210',
-    customerAddress: o.userDetails?.currentLocation || o.userDetails?.location || o.userDetails?.address || 'Lucknow',
+    customerAddress: o.userDetails?.address || o.userDetails?.currentLocation || o.userDetails?.location || 'Lucknow',
+    customerCoords: o.userDetails?.coords || '',
     waterType: o.waterType,
     quantity: o.quantity,
     totalPrice: o.totalPrice,
@@ -334,6 +337,7 @@ exports.updateOrderStatus = (req, res) => {
   if (!Array.isArray(db.notifications)) db.notifications = [];
   db.notifications.unshift({
     id: Date.now(),
+    userMobile: db.orders[index].userDetails?.mobile,
     title: `Order #${orderId} ${status}`,
     message: `Your water delivery status changed to "${status}".`,
     time: 'Just now',

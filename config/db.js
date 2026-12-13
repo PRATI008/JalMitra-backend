@@ -14,6 +14,8 @@ const COLLECTION_MAP = [
 ];
 
 let isConnected = false;
+// Last saved copy of each collection, so unchanged ones are not rewritten
+const lastSynced = {};
 
 async function connectMongo(seedData) {
   const uri = process.env.MONGO_URI;
@@ -31,7 +33,8 @@ async function connectMongo(seedData) {
 
     const loadedData = {};
 
-    for (const { key, model } of COLLECTION_MAP) {
+    // Load all collections in parallel for a faster startup
+    await Promise.all(COLLECTION_MAP.map(async ({ key, model }) => {
       const docs = await model.find({}).lean();
       if (docs.length === 0 && Array.isArray(seedData[key]) && seedData[key].length > 0) {
         const cleanSeed = seedData[key].map(({ _id, ...rest }) => rest);
@@ -41,7 +44,7 @@ async function connectMongo(seedData) {
       } else {
         loadedData[key] = docs.map(({ _id, createdAt, updatedAt, ...rest }) => rest);
       }
-    }
+    }));
 
     return { connected: true, data: loadedData };
   } catch (err) {
@@ -60,10 +63,13 @@ async function syncToMongo(data) {
       COLLECTION_MAP.map(async ({ key, model }) => {
         if (!Array.isArray(data[key])) return;
         const cleanDocs = data[key].map(({ _id, createdAt, updatedAt, ...rest }) => rest);
+        const snapshot = JSON.stringify(cleanDocs);
+        if (lastSynced[key] === snapshot) return;
         await model.deleteMany({});
         if (cleanDocs.length > 0) {
           await model.insertMany(cleanDocs);
         }
+        lastSynced[key] = snapshot;
       })
     );
     return true;
