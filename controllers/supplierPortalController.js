@@ -112,11 +112,11 @@ exports.register = (req, res) => {
     createdAt: new Date().toISOString()
   };
 
-  db.registeredSuppliers.push(newSupplier);
+  db.registeredSuppliers.unshift(newSupplier);
 
   const existingPublic = db.suppliers.find(s => s.phone === phone);
   if (!existingPublic) {
-    db.suppliers.push({
+    db.suppliers.unshift({
       id: newSupplierId,
       name: businessName,
       tagline: 'Fresh Pure Water Doorstep Delivery',

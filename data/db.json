@@ -2430,8 +2430,7 @@
       "location": "Aliganj",
       "address": "Sector C Jankipuram",
       "joined": "27 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 13,
@@ -2441,8 +2440,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "27 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 12,
@@ -2452,8 +2450,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "27 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 11,
@@ -2463,8 +2460,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "27 Nov 2026",
-      "status": "Blocked",
-      "ordersCount": 0
+      "status": "Blocked"
     },
     {
       "id": 10,
@@ -2474,8 +2470,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 9,
@@ -2485,8 +2480,7 @@
       "location": "Amethi",
       "address": "Punnapur Ramdaypur\nDarpipur",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 7,
@@ -2496,8 +2490,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 6,
@@ -2507,8 +2500,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 5,
@@ -2518,8 +2510,7 @@
       "location": "Indira Nagar, Lucknow",
       "address": "Sector B, Aliganj, Lucknow",
       "joined": "25 Nov 2026",
-      "status": "Active",
-      "ordersCount": 0
+      "status": "Active"
     },
     {
       "id": 1,
@@ -2552,64 +2543,44 @@
       "status": "Active"
     },
     {
-      "mobile": "9876500001",
+      "id": 16,
       "name": "Connected Test User",
-      "address": "Gomti Nagar",
-      "location": "",
-      "savedAddresses": [
-        {
-          "id": 1795627198582,
-          "title": "Current Delivery",
-          "address": "Gomti Nagar",
-          "isDefault": true
-        }
-      ],
-      "id": 16
-    },
-    {
-      "mobile": "6387939340",
-      "name": "Shalu",
-      "address": "lekhraj market",
-      "location": "jankipuram",
-      "savedAddresses": [
-        {
-          "id": 1795679838297,
-          "title": "Current Delivery",
-          "address": "lekhraj market",
-          "isDefault": true
-        }
-      ],
-      "id": 17
-    },
-    {
-      "mobile": "8052625007",
-      "name": "Shriya",
-      "address": "",
+      "mobile": "9876500001",
+      "email": "user13@jalmitra.com",
       "location": "Lucknow",
-      "savedAddresses": [
-        {
-          "id": 1795785135988,
-          "title": "Home",
-          "address": "Lucknow",
-          "isDefault": true
-        }
-      ],
-      "id": 18
+      "address": "Gomti Nagar",
+      "joined": "12 Apr 2026",
+      "status": "Active"
+    },
+    {
+      "id": 17,
+      "name": "Shalu",
+      "mobile": "6387939340",
+      "email": "user14@jalmitra.com",
+      "location": "jankipuram",
+      "address": "lekhraj market",
+      "joined": "12 Apr 2026",
+      "status": "Active"
+    },
+    {
+      "id": 18,
+      "name": "Shriya",
+      "mobile": "8052625007",
+      "email": "user15@jalmitra.com",
+      "location": "Lucknow",
+      "address": "Aliganj, Lucknow",
+      "joined": "12 Apr 2026",
+      "status": "Active"
     },
     {
       "id": 15,
-      "mobile": "2345678901",
       "name": "find anyone",
-      "address": "",
+      "mobile": "2345678901",
+      "email": "user16@jalmitra.com",
       "location": "Lucknow",
-      "savedAddresses": [
-        {
-          "id": 1797181212820,
-          "title": "Home",
-          "address": "Lucknow",
-          "isDefault": true
-        }
-      ]
+      "address": "Aliganj, Lucknow",
+      "joined": "12 Apr 2026",
+      "status": "Active"
     }
   ],
   "products": [
