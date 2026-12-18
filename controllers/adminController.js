@@ -244,6 +244,57 @@ exports.updateSupplierStatus = (req, res) => {
   res.json({ success: true, message: `Supplier status changed to ${supplier.status}`, data: supplier });
 };
 
+exports.getSupplierDetails = (req, res) => {
+  const db = readDb();
+  const id = Number(req.params.id);
+
+  const supplier = (db.suppliers || []).find(s => Number(s.id) === id);
+  if (!supplier) {
+    return res.status(404).json({ success: false, message: 'Supplier not found' });
+  }
+
+  const regSupplier = (db.registeredSuppliers || []).find(
+    s => Number(s.id) === id || (s.email && supplier.email && s.email.toLowerCase() === supplier.email.toLowerCase())
+  );
+
+  const supplierOrders = (db.orders || []).filter(
+    o => Number(o.supplier?.id) === id || (o.supplier?.name && o.supplier.name.toLowerCase() === supplier.name.toLowerCase())
+  );
+
+  const deliveredOrders = supplierOrders.filter(o => o.status === 'Delivered').length;
+  const cancelledOrders = supplierOrders.filter(o => o.status === 'Cancelled').length;
+  const pendingOrders = supplierOrders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').length;
+  const totalRevenue = supplierOrders
+    .filter(o => o.status !== 'Cancelled')
+    .reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+
+  const productsCount = (db.products || []).filter(p => Number(p.supplierId) === id).length;
+
+  res.json({
+    success: true,
+    data: {
+      supplier: {
+        ...supplier,
+        business: supplier.business || regSupplier?.businessName || supplier.tagline || supplier.name,
+        email: supplier.email || regSupplier?.email || `${supplier.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@jalmitra.com`,
+        phone: supplier.phone || regSupplier?.phone || '+91 98765 43210',
+        fullAddress: supplier.fullAddress || regSupplier?.address || supplier.location || 'Lucknow',
+        supplyRange: regSupplier?.supplyRange || '5 km',
+        status: supplier.status || 'Approved'
+      },
+      stats: {
+        totalOrders: supplierOrders.length,
+        deliveredOrders,
+        pendingOrders,
+        cancelledOrders,
+        totalRevenue,
+        productsCount
+      },
+      orders: supplierOrders.slice(0, 10)
+    }
+  });
+};
+
 exports.deleteSupplier = (req, res) => {
   const db = readDb();
   const id = Number(req.params.id);

@@ -17,6 +17,7 @@ router.delete('/users/:id', adminController.deleteUser);
 
 // Suppliers
 router.get('/suppliers', adminController.getSuppliers);
+router.get('/suppliers/:id/details', adminController.getSupplierDetails);
 router.post('/suppliers', adminController.createSupplier);
 router.patch('/suppliers/:id/status', adminController.updateSupplierStatus);
 router.delete('/suppliers/:id', adminController.deleteSupplier);
