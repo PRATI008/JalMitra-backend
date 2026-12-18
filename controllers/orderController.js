@@ -118,6 +118,7 @@ exports.createOrder = (req, res) => {
   if (!Array.isArray(db.supplierNotifications)) db.supplierNotifications = [];
   db.supplierNotifications.unshift({
     id: Date.now() + 1,
+    supplierId: Number(supplier.id) || 1,
     title: `New Order #${orderId}`,
     message: `${userDetails.name} ordered ${newOrder.quantity}x 20L ${newOrder.waterType} Water (Rs.${newOrder.totalPrice}) - ${newOrder.paymentMethod === 'online' ? 'Paid Online' : 'COD'}`,
     time: 'Just now',

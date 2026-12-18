@@ -480,10 +480,14 @@ exports.getCustomers = (req, res) => {
 
 exports.getNotifications = (req, res) => {
   const db = getDbWithDefaults();
+  const { supplierId } = req.query;
+  const list = supplierId
+    ? (db.supplierNotifications || []).filter(n => Number(n.supplierId) === Number(supplierId))
+    : (db.supplierNotifications || []);
   res.json({
     success: true,
-    count: db.supplierNotifications.length,
-    data: db.supplierNotifications
+    count: list.length,
+    data: list
   });
 };
 
