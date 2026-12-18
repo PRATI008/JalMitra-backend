@@ -205,7 +205,10 @@ exports.updateProfile = (req, res) => {
 
 exports.getStats = (req, res) => {
   const db = getDbWithDefaults();
-  const orders = db.orders || [];
+  const { supplierId } = req.query;
+  const orders = supplierId
+    ? (db.orders || []).filter(o => Number(o.supplier?.id) === Number(supplierId))
+    : (db.orders || []);
 
   const delivered = orders.filter(o => o.status === 'Delivered').length;
   const cancelled = orders.filter(o => o.status === 'Cancelled').length;
@@ -237,8 +240,12 @@ exports.getStats = (req, res) => {
 
 exports.getOrders = (req, res) => {
   const db = getDbWithDefaults();
-  const { status } = req.query;
+  const { status, supplierId } = req.query;
   let orders = [...(db.orders || [])];
+
+  if (supplierId) {
+    orders = orders.filter(o => Number(o.supplier?.id) === Number(supplierId));
+  }
 
   if (status && status !== 'All Orders') {
     if (status === 'Pending') {
@@ -430,7 +437,10 @@ exports.getReviews = (req, res) => {
 
 exports.getCustomers = (req, res) => {
   const db = getDbWithDefaults();
-  const orders = db.orders || [];
+  const { supplierId } = req.query;
+  const orders = supplierId
+    ? (db.orders || []).filter(o => Number(o.supplier?.id) === Number(supplierId))
+    : (db.orders || []);
   const customerMap = {};
 
   orders.forEach(order => {
