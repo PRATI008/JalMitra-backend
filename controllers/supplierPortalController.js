@@ -190,6 +190,8 @@ exports.updateProfile = (req, res) => {
       db.suppliers[publicIndex].lat = req.body.lat;
       db.suppliers[publicIndex].lng = req.body.lng;
     }
+    if (req.body.isAvailable !== undefined) db.suppliers[publicIndex].isAvailable = req.body.isAvailable;
+    if (req.body.unavailableMessage !== undefined) db.suppliers[publicIndex].unavailableMessage = req.body.unavailableMessage;
   }
 
   writeDb(db);

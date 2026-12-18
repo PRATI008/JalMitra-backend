@@ -69,6 +69,13 @@ exports.createOrder = (req, res) => {
   }
 
   const db = readDb();
+  const targetSup = (db.suppliers || []).find(s => Number(s.id) === Number(supplier.id));
+  if (targetSup && targetSup.isAvailable === false) {
+    return res.status(400).json({
+      success: false,
+      message: targetSup.unavailableMessage || 'This supplier is currently unavailable and not accepting orders.'
+    });
+  }
   const orderId = `JM${Date.now().toString().slice(-8)}`;
   const now = new Date();
   const orderTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
