@@ -29,9 +29,18 @@ exports.getSuppliers = (req, res) => {
     suppliers.sort((a, b) => b.price - a.price);
   }
 
+  const { page, limit } = req.query;
+  const total = suppliers.length;
+  if (limit) {
+    const p = Math.max(1, Number(page) || 1);
+    const l = Math.max(1, Number(limit));
+    suppliers = suppliers.slice((p - 1) * l, p * l);
+  }
+
   res.json({
     success: true,
     count: suppliers.length,
+    total,
     data: suppliers
   });
 };

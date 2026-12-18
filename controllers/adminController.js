@@ -1,4 +1,5 @@
 const { readDb, writeDb } = require('../data/store');
+const { paginateAndFilter } = require('../utils/paginate');
 
 exports.login = (req, res) => {
   const { email, password } = req.body;
@@ -115,8 +116,15 @@ exports.getStats = (req, res) => {
 exports.getUsers = (req, res) => {
   const db = readDb();
   ensureUserIds(db);
-  const users = db.users || [];
-  res.json({ success: true, count: users.length, data: users });
+  const { q, page, limit } = req.query;
+  const result = paginateAndFilter(
+    db.users || [],
+    q,
+    ['name', 'mobile', 'email', 'location', 'address'],
+    page,
+    limit
+  );
+  res.json({ success: true, count: result.data.length, ...result });
 };
 
 exports.createUser = (req, res) => {
@@ -163,6 +171,50 @@ exports.toggleUserStatus = (req, res) => {
   res.json({ success: true, message: `User status updated to ${user.status}`, data: user });
 };
 
+exports.resetUserPassword = (req, res) => {
+  const db = readDb();
+  const id = req.params.id;
+  const { password } = req.body;
+
+  if (!password || !password.trim()) {
+    return res.status(400).json({ success: false, message: 'New password is required' });
+  }
+
+  const user = (db.users || []).find(u => String(u.id) === String(id) || String(u.mobile) === String(id));
+  if (!user) {
+    return res.status(404).json({ success: false, message: 'User not found' });
+  }
+
+  user.password = password.trim();
+  writeDb(db);
+  res.json({ success: true, message: 'User password reset successfully' });
+};
+
+exports.resetSupplierPassword = (req, res) => {
+  const db = readDb();
+  const id = Number(req.params.id);
+  const { password } = req.body;
+
+  if (!password || !password.trim()) {
+    return res.status(400).json({ success: false, message: 'New password is required' });
+  }
+
+  const supplier = (db.suppliers || []).find(s => Number(s.id) === id);
+  const regSupplier = (db.registeredSuppliers || []).find(
+    s => Number(s.id) === id || (supplier?.email && s.email?.toLowerCase() === supplier.email.toLowerCase())
+  );
+
+  if (!supplier && !regSupplier) {
+    return res.status(404).json({ success: false, message: 'Supplier not found' });
+  }
+
+  if (regSupplier) regSupplier.password = password.trim();
+  if (supplier) supplier.password = password.trim();
+  writeDb(db);
+
+  res.json({ success: true, message: 'Supplier password reset successfully' });
+};
+
 exports.deleteUser = (req, res) => {
   const db = readDb();
   const id = Number(req.params.id);
@@ -179,7 +231,8 @@ exports.deleteUser = (req, res) => {
 
 exports.getSuppliers = (req, res) => {
   const db = readDb();
-  const suppliers = (db.suppliers || []).map(s => ({
+  const { q, page, limit } = req.query;
+  const mapped = (db.suppliers || []).map(s => ({
     ...s,
     business: s.business || s.tagline || s.name,
     email: s.email || `${s.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@jalmitra.com`,
@@ -188,28 +241,40 @@ exports.getSuppliers = (req, res) => {
     date: s.date || '15 Mar 2026'
   }));
 
-  res.json({ success: true, count: suppliers.length, data: suppliers });
+  const result = paginateAndFilter(
+    mapped,
+    q,
+    ['name', 'business', 'email', 'mobile', 'location'],
+    page,
+    limit
+  );
+
+  res.json({ success: true, count: result.data.length, ...result });
 };
 
 exports.createSupplier = (req, res) => {
   const db = readDb();
   if (!Array.isArray(db.suppliers)) db.suppliers = [];
 
-  const { name, business, phone, mobile, email, location, waterType, date } = req.body;
+  const { name, business, phone, mobile, email, location, waterType, date, password } = req.body;
 
   if (!name) {
     return res.status(400).json({ success: false, message: 'Supplier name is required' });
   }
 
+  const newId = db.suppliers.length > 0 ? Math.max(...db.suppliers.map(s => Number(s.id) || 0)) + 1 : 1;
+  const cleanEmail = (email || `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}@jalmitra.com`).toLowerCase().trim();
+  const cleanPassword = password && password.trim() ? password.trim() : 'password123';
+
   const newSupplier = {
-    id: db.suppliers.length > 0 ? Math.max(...db.suppliers.map(s => Number(s.id) || 0)) + 1 : 1,
+    id: newId,
     name: name.trim(),
     business: business || name.trim(),
     tagline: business || 'Quality Water Supplier',
     location: location || 'Lucknow',
     fullAddress: location || 'Aliganj, Lucknow',
     phone: phone || mobile || '+91 98765 43210',
-    email: email || `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}@jalmitra.com`,
+    email: cleanEmail,
     water: waterType || 'Both',
     price: 30,
     coldPrice: 35,
@@ -223,6 +288,25 @@ exports.createSupplier = (req, res) => {
   };
 
   db.suppliers.unshift(newSupplier);
+
+  if (!Array.isArray(db.registeredSuppliers)) db.registeredSuppliers = [];
+  db.registeredSuppliers.unshift({
+    id: newId,
+    businessName: business || name.trim(),
+    name: name.trim(),
+    phone: phone || mobile || '',
+    waterType: waterType === 'Cold' ? ['Cold'] : waterType === 'Normal' ? ['Normal'] : ['Cold', 'Normal'],
+    location: location || 'Lucknow',
+    address: location || 'Lucknow',
+    email: cleanEmail,
+    password: cleanPassword,
+    supplyRange: '5 km',
+    rating: 5.0,
+    reviews: 0,
+    image: '/profile-info.png',
+    createdAt: new Date().toISOString()
+  });
+
   writeDb(db);
 
   res.status(201).json({ success: true, message: 'Supplier created successfully', data: newSupplier });
@@ -311,8 +395,15 @@ exports.deleteSupplier = (req, res) => {
 
 exports.getSubscriptions = (req, res) => {
   const db = readDb();
-  const subscriptions = db.subscriptions || [];
-  res.json({ success: true, count: subscriptions.length, data: subscriptions });
+  const { q, page, limit } = req.query;
+  const result = paginateAndFilter(
+    db.subscriptions || [],
+    q,
+    ['name', 'duration', 'features'],
+    page,
+    limit
+  );
+  res.json({ success: true, count: result.data.length, ...result });
 };
 
 exports.createSubscription = (req, res) => {

@@ -13,6 +13,7 @@ router.get('/stats', adminController.getStats);
 router.get('/users', adminController.getUsers);
 router.post('/users', adminController.createUser);
 router.patch('/users/:id/status', adminController.toggleUserStatus);
+router.patch('/users/:id/password', adminController.resetUserPassword);
 router.delete('/users/:id', adminController.deleteUser);
 
 // Suppliers
@@ -20,6 +21,7 @@ router.get('/suppliers', adminController.getSuppliers);
 router.get('/suppliers/:id/details', adminController.getSupplierDetails);
 router.post('/suppliers', adminController.createSupplier);
 router.patch('/suppliers/:id/status', adminController.updateSupplierStatus);
+router.patch('/suppliers/:id/password', adminController.resetSupplierPassword);
 router.delete('/suppliers/:id', adminController.deleteSupplier);
 
 // Subscriptions

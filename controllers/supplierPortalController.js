@@ -1,40 +1,10 @@
 const { readDb, writeDb } = require('../data/store');
+const { paginateAndFilter } = require('../utils/paginate');
 
 function getDbWithDefaults() {
   const db = readDb();
   if (!db.products) {
-    db.products = [
-      {
-        id: 1,
-        productName: '20 Litre RO Water Jar',
-        price: 30,
-        waterType: ['Normal', 'Cold'],
-        capacity: '20L',
-        stock: '150',
-        image: '/normal-water.png',
-        supplierId: 1
-      },
-      {
-        id: 2,
-        productName: 'Chilled Mineral Water Jar 20L',
-        price: 35,
-        waterType: ['Cold'],
-        capacity: '20L',
-        stock: '85',
-        image: '/cold.png',
-        supplierId: 1
-      },
-      {
-        id: 3,
-        productName: '1 Litre Water Bottle (Box of 12)',
-        price: 180,
-        waterType: ['Normal'],
-        capacity: '1L x 12',
-        stock: '45',
-        image: '/water-bottle.png',
-        supplierId: 1
-      }
-    ];
+    db.products = [];
   }
 
   if (!db.registeredSuppliers) {
@@ -294,10 +264,19 @@ exports.getOrders = (req, res) => {
     raw: o
   }));
 
+  const { q, page, limit } = req.query;
+  const result = paginateAndFilter(
+    formatted,
+    q,
+    ['orderId', 'customerName', 'customerMobile', 'customerAddress', 'waterType'],
+    page,
+    limit
+  );
+
   res.json({
     success: true,
-    count: formatted.length,
-    data: formatted
+    count: result.data.length,
+    ...result
   });
 };
 
@@ -356,16 +335,20 @@ exports.updateOrderStatus = (req, res) => {
 
 exports.getProducts = (req, res) => {
   const db = getDbWithDefaults();
+  const { supplierId } = req.query;
+  const list = supplierId
+    ? (db.products || []).filter(p => Number(p.supplierId) === Number(supplierId))
+    : (db.products || []);
   res.json({
     success: true,
-    count: db.products.length,
-    data: db.products
+    count: list.length,
+    data: list
   });
 };
 
 exports.addProduct = (req, res) => {
   const db = getDbWithDefaults();
-  const { productName, price, waterType, capacity, stock, image } = req.body;
+  const { productName, price, waterType, capacity, stock, image, supplierId } = req.body;
 
   if (!productName || !price) {
     return res.status(400).json({
@@ -382,7 +365,7 @@ exports.addProduct = (req, res) => {
     capacity: capacity || '20L',
     stock: stock || '100',
     image: image || '/normal-water.png',
-    supplierId: 1,
+    supplierId: Number(supplierId) || 1,
     createdAt: new Date().toISOString()
   };
 
@@ -479,11 +462,19 @@ exports.getCustomers = (req, res) => {
   });
 
   const customersList = Object.values(customerMap);
+  const { q, page, limit } = req.query;
+  const result = paginateAndFilter(
+    customersList,
+    q,
+    ['name', 'mobile', 'address'],
+    page,
+    limit
+  );
 
   res.json({
     success: true,
-    count: customersList.length,
-    data: customersList
+    count: result.data.length,
+    ...result
   });
 };
 
