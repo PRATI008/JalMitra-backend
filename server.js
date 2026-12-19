@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const compression = require('compression');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const path = require('path');
 const fs = require('fs');
 require('dotenv').config();
@@ -18,12 +20,41 @@ const supplierPortalRoutes = require('./routes/supplierPortalRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+const ALLOWED_ORIGINS = [
+  'https://supplier-lac-five.vercel.app',
+  'https://jal-mitra-jet.vercel.app',
+  'https://jalmitra-admin.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
+  'capacitor://localhost',
+  'http://localhost',
+  ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).filter(Boolean) : [])
+];
+
+// Security & Middleware
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  origin: (origin, callback) => {
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || origin.endsWith('.vercel.app')) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many authentication attempts. Please try again later.' }
+});
+app.use('/api/auth', authLimiter);
+app.use('/api/admin/auth', authLimiter);
+app.use('/api/supplier/auth', authLimiter);
 app.use(compression());
 // Product and profile photos are sent as base64, so allow bigger requests
 app.use(express.json({ limit: '5mb' }));

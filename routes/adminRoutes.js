@@ -1,9 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/adminController');
+const { verifyToken, requireRole } = require('../middleware/auth');
 
 // Auth
 router.post('/auth/login', adminController.login);
+
+// All routes below require authenticated Admin
+router.use(verifyToken, requireRole('admin'));
 router.get('/auth/me', adminController.getMe);
 
 // Stats

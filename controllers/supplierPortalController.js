@@ -1,5 +1,15 @@
+const bcrypt = require('bcryptjs');
 const { readDb, writeDb } = require('../data/store');
 const { paginateAndFilter } = require('../utils/paginate');
+const { signToken } = require('../middleware/auth');
+
+const verifyPassword = (plain, stored) => {
+  if (!plain || !stored) return false;
+  if (stored.startsWith('$2a$') || stored.startsWith('$2b$') || stored.startsWith('$2y$')) {
+    return bcrypt.compareSync(plain, stored);
+  }
+  return plain === stored;
+};
 
 function getDbWithDefaults() {
   const db = readDb();
@@ -72,7 +82,7 @@ exports.register = (req, res) => {
     location: location || 'Lucknow',
     address: address || '',
     email: email.toLowerCase().trim(),
-    password,
+    password: bcrypt.hashSync(password, 10),
     supplyRange: supplyRange || '5 km',
     lat,
     lng,
@@ -131,13 +141,20 @@ exports.login = (req, res) => {
 
   const cleanEmail = email.toLowerCase().trim();
   const supplier = db.registeredSuppliers.find(
-    s => s.email.toLowerCase() === cleanEmail && s.password === password
+    s => s.email && s.email.toLowerCase() === cleanEmail && verifyPassword(password, s.password)
   );
 
   if (supplier) {
+    if (supplier.password && !supplier.password.startsWith('$2')) {
+      supplier.password = bcrypt.hashSync(password, 10);
+      writeDb(db);
+    }
+    const token = signToken({ id: supplier.id, email: supplier.email, role: 'supplier' });
+    const { password: _pwd, ...safeSupplier } = supplier;
     return res.json({
       success: true,
-      data: supplier,
+      token,
+      data: safeSupplier,
       message: 'Login successful'
     });
   }

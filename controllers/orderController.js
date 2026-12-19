@@ -81,18 +81,42 @@ exports.createOrder = (req, res) => {
   const orderTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
   const orderDate = now.toLocaleDateString('en-IN');
 
+  const qty = Math.max(1, Number(quantity) || 1);
+  const unitPrice = waterType === 'Cold'
+    ? (Number(targetSup?.coldPrice) || Number(targetSup?.price) || Number(pricePerUnit) || 35)
+    : (Number(targetSup?.normalPrice) || Number(targetSup?.price) || Number(pricePerUnit) || 30);
+  const delCharge = Math.max(0, Number(deliveryCharge) || 0);
+  const disc = Math.max(0, Number(discount) || 0);
+  const serverTotal = Math.max(0, qty * unitPrice + delCharge - disc);
+
+  // Deduct stock from matching supplier product if available
+  let inventoryDeducted = false;
+  if (Array.isArray(db.products)) {
+    const prod = db.products.find(
+      p => Number(p.supplierId) === Number(targetSup?.id || supplier.id) &&
+           (Number(p.stock) || 0) >= qty
+    );
+    if (prod) {
+      prod.stock = Math.max(0, (Number(prod.stock) || 0) - qty);
+      inventoryDeducted = true;
+    }
+  }
+
   const newOrder = {
     orderId,
     supplier,
     waterType: waterType || 'Normal',
-    quantity: Number(quantity) || 1,
-    pricePerUnit: pricePerUnit || supplier.price || 30,
-    deliveryCharge: deliveryCharge || 0,
-    discount: discount || 0,
-    totalPrice: totalPrice || (Number(quantity) * (supplier.price || 30)),
+    quantity: qty,
+    pricePerUnit: unitPrice,
+    deliveryCharge: delCharge,
+    discount: disc,
+    totalPrice: serverTotal,
+    emptyCansIssued: qty,
+    emptyCansReturned: 0,
+    inventoryDeducted,
     userDetails,
     paymentMethod: paymentMethod || 'cod',
-    paymentStatus: paymentStatus || (paymentMethod === 'online' ? 'Paid' : 'Pending'),
+    paymentStatus: paymentMethod === 'online' ? 'Pending Verification' : 'Pending',
     deliveryType: deliveryType || 'now',
     bookingDate: deliveryType === 'prebook' ? bookingDate : null,
     bookingTime: deliveryType === 'prebook' ? bookingTime : null,

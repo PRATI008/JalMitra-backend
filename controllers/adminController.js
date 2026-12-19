@@ -1,5 +1,15 @@
+const bcrypt = require('bcryptjs');
 const { readDb, writeDb } = require('../data/store');
 const { paginateAndFilter } = require('../utils/paginate');
+const { signToken } = require('../middleware/auth');
+
+const verifyPassword = (plain, stored) => {
+  if (!plain || !stored) return false;
+  if (stored.startsWith('$2a$') || stored.startsWith('$2b$') || stored.startsWith('$2y$')) {
+    return bcrypt.compareSync(plain, stored);
+  }
+  return plain === stored;
+};
 
 exports.login = (req, res) => {
   const { email, password } = req.body;
@@ -13,35 +23,32 @@ exports.login = (req, res) => {
     });
   }
 
-  const admin = admins.find(a => a.email.toLowerCase() === email.trim().toLowerCase());
+  const admin = admins.find(a => a.email && a.email.toLowerCase() === email.trim().toLowerCase());
 
-  const isValid = (admin && admin.password === password) ||
-                  (email.trim().toLowerCase() === 'admin@jalmitra.com' && (password === 'admin' || password === 'admin123')) ||
-                  (email.trim().toLowerCase() === 'admin' && password === 'admin');
-
-  if (!isValid) {
+  if (!admin || !verifyPassword(password, admin.password)) {
     return res.status(401).json({
       success: false,
       message: 'Invalid email or password'
     });
   }
 
-  const adminData = admin || {
-    id: 1,
-    name: 'JalMitra Super Admin',
-    email: 'admin@jalmitra.com',
-    role: 'superadmin'
-  };
+  // Upgrade legacy plaintext password to bcrypt hash
+  if (!admin.password.startsWith('$2')) {
+    admin.password = bcrypt.hashSync(password, 10);
+    writeDb(db);
+  }
+
+  const token = signToken({ id: admin.id, email: admin.email, role: 'admin' });
 
   res.json({
     success: true,
     message: 'Admin login successful',
-    token: 'jalmitra_admin_token_' + Date.now(),
+    token,
     admin: {
-      id: adminData.id,
-      name: adminData.name,
-      email: adminData.email,
-      role: adminData.role
+      id: admin.id,
+      name: admin.name,
+      email: admin.email,
+      role: admin.role || 'superadmin'
     }
   });
 };
@@ -58,14 +65,12 @@ function ensureUserIds(db) {
 
 exports.getMe = (req, res) => {
   const db = readDb();
-  const admin = (db.admins && db.admins[0]) || {
-    id: 1,
-    name: 'JalMitra Super Admin',
-    email: 'admin@jalmitra.com',
-    role: 'superadmin'
-  };
-
-  res.json({ success: true, data: admin });
+  const admin = (db.admins || []).find(a => Number(a.id) === Number(req.user?.id));
+  if (!admin) {
+    return res.status(404).json({ success: false, message: 'Admin not found' });
+  }
+  const { password, ...safeAdmin } = admin;
+  res.json({ success: true, data: safeAdmin });
 };
 
 exports.getStats = (req, res) => {

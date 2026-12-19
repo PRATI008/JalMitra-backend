@@ -1,4 +1,5 @@
 const { readDb, writeDb } = require('../data/store');
+const { signToken } = require('../middleware/auth');
 
 exports.login = (req, res) => {
   const { mobile, name, address, location, isSignup } = req.body;
@@ -45,15 +46,21 @@ exports.login = (req, res) => {
     });
   }
 
+  const token = signToken({ id: user.id, mobile: user.mobile, role: 'customer' });
+
   res.json({
     success: true,
     message: 'Login successful',
+    token,
     data: user
   });
 };
 
 exports.getProfile = (req, res) => {
   const cleanMobile = req.params.mobile.replace(/\D/g, '').slice(-10);
+  if (req.user && req.user.role !== 'admin' && req.user.mobile !== cleanMobile) {
+    return res.status(403).json({ success: false, message: 'Access denied' });
+  }
   const db = readDb();
   const user = db.users.find(u => u.mobile === cleanMobile);
 
