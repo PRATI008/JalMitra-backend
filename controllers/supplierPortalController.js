@@ -241,11 +241,10 @@ exports.getStats = (req, res) => {
 exports.getOrders = (req, res) => {
   const db = getDbWithDefaults();
   const { status, supplierId } = req.query;
-  let orders = [...(db.orders || [])];
-
-  if (supplierId) {
-    orders = orders.filter(o => Number(o.supplier?.id) === Number(supplierId));
+  if (!supplierId) {
+    return res.json({ success: true, count: 0, data: [], total: 0, page: 1, limit: 10, totalPages: 1 });
   }
+  let orders = [...(db.orders || [])].filter(o => Number(o.supplier?.id) === Number(supplierId));
 
   if (status && status !== 'All Orders') {
     if (status === 'Pending') {
