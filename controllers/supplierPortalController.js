@@ -208,7 +208,7 @@ exports.getStats = (req, res) => {
   const { supplierId } = req.query;
   const orders = supplierId
     ? (db.orders || []).filter(o => Number(o.supplier?.id) === Number(supplierId))
-    : (db.orders || []);
+    : [];
 
   const delivered = orders.filter(o => o.status === 'Delivered').length;
   const cancelled = orders.filter(o => o.status === 'Cancelled').length;
@@ -439,7 +439,7 @@ exports.getCustomers = (req, res) => {
   const { supplierId } = req.query;
   const orders = supplierId
     ? (db.orders || []).filter(o => Number(o.supplier?.id) === Number(supplierId))
-    : (db.orders || []);
+    : [];
   const customerMap = {};
 
   orders.forEach(order => {
